@@ -44,7 +44,7 @@ const kana = kanaColumns.flatMap(([chars, romaji]) => {
   const r = romaji.split(' ');
   return [...chars].map((h, i) => (h === '＿' ? null : { h, k: String.fromCodePoint(h.codePointAt(0)! + 0x60), r: r[i] }));
 });
-const stopClass = ['live', 'testing', 'dev', 'later'];
+const stopClass = ['live', 'live', 'dev'];
 
 // schema.org structured data; no price, offers or ratings on purpose.
 const siteBase = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -310,7 +310,7 @@ const jsonLd = {
     <section class="section kana" id="kana">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="kicker soon">{t.kana.kicker}</p>
+          <p class="kicker">{t.kana.kicker}</p>
           <h2>{t.kana.h2}</h2>
           <p>{t.kana.lead}</p>
         </header>
@@ -393,7 +393,7 @@ const jsonLd = {
               t.road.stops.map((stop, i) => (
                 <li class={`stop ${stopClass[i]}`}>
                   <span class="station" aria-hidden="true" />
-                  <p class="version" lang={i === 3 ? 'ja' : undefined}>{stop.v}</p>
+                  <p class="version">{stop.v}</p>
                   <p class="state">{stop.state}</p>
                   <ul>{stop.items.map((item) => <li>{item}</li>)}</ul>
                 </li>

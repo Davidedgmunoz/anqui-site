@@ -2,21 +2,35 @@ export type Lang = 'es' | 'en';
 
 export const APP_STORE_URL = 'https://apps.apple.com/app/id6828231360';
 
+/**
+ * Turn on once the Mac version is approved and on sale. It swaps the "coming soon" placeholder for
+ * a real button (same App Store record as iOS) and switches the platform copy, the structured data
+ * and the Open Graph image to include the Mac.
+ */
+export const MAC_AVAILABLE = false;
+
+/** Picks the copy for the platforms on sale: `withMac` once the Mac version is out. */
+export function platform<T>(copy: { ios: T; withMac: T }): T {
+  return MAC_AVAILABLE ? copy.withMac : copy.ios;
+}
+
 export const strings = {
   es: {
     htmlLang: 'es',
     title: 'Anqui 暗記 · Japonés con repaso espaciado',
-    description:
-      'Anqui es una app de tarjetas para estudiar japonés en iPhone y iPad: repaso espaciado con FSRS, furigana, lectura en voz alta y sincronización con tu iCloud privado.',
+    description: {
+      ios: 'Anqui es una app de tarjetas para estudiar japonés en iPhone y iPad: repaso espaciado con FSRS, furigana, lectura en voz alta y sincronización con tu iCloud privado.',
+      withMac: 'Anqui es una app de tarjetas para estudiar japonés en iPhone, iPad y Mac: repaso espaciado con FSRS, furigana, lectura en voz alta y sincronización con tu iCloud privado.',
+    },
     nav: { home: 'Inicio', privacy: 'Privacidad', support: 'Soporte', credits: 'Créditos', other: 'English' },
-    store: { small: 'Descárgala en el', big: 'App Store', mac: 'Mac', soon: 'próximamente' },
+    store: { small: 'Descárgala en el', big: 'App Store', mac: 'Mac', soon: 'próximamente', macSmall: 'Descárgala en el', macBig: 'Mac App Store' },
     hero: {
       eyebrow: 'Tarjetas para estudiar japonés',
       h1a: 'Japonés que',
       h1b: 'se queda.',
       lead: 'Unos minutos al día. Anqui te muestra justo las tarjetas que estás por olvidar y deja el resto para después.',
       hint: 'Tócame',
-      platforms: 'iPhone y iPad · sin cuentas, sin anuncios',
+      platforms: { ios: 'iPhone y iPad · sin cuentas, sin anuncios', withMac: 'iPhone, iPad y Mac · sin cuentas, sin anuncios' },
       shotAlt: 'Pantalla de mazos de Anqui con las tarjetas pendientes de hoy',
     },
     demo: {
@@ -122,23 +136,25 @@ export const strings = {
       stamps: ['Sin cuentas', 'Sin anuncios', 'Sin analíticas', 'Sin rastreo'],
       link: 'Leer la política de privacidad',
     },
-    cta: { h2: 'Empieza hoy. Mañana te acuerdas.', lead: 'Anqui para iPhone y iPad.' },
+    cta: { h2: 'Empieza hoy. Mañana te acuerdas.', lead: { ios: 'Anqui para iPhone y iPad.', withMac: 'Anqui para iPhone, iPad y Mac.' } },
     footer: { made: 'Anqui es una app independiente y no está afiliada a ningún otro programa de tarjetas de estudio.' },
   },
   en: {
     htmlLang: 'en',
     title: 'Anqui 暗記 · Japanese with spaced repetition',
-    description:
-      'Anqui is a flashcard app for studying Japanese on iPhone and iPad: spaced repetition with FSRS, furigana, read-aloud and sync with your private iCloud.',
+    description: {
+      ios: 'Anqui is a flashcard app for studying Japanese on iPhone and iPad: spaced repetition with FSRS, furigana, read-aloud and sync with your private iCloud.',
+      withMac: 'Anqui is a flashcard app for studying Japanese on iPhone, iPad and Mac: spaced repetition with FSRS, furigana, read-aloud and sync with your private iCloud.',
+    },
     nav: { home: 'Home', privacy: 'Privacy', support: 'Support', credits: 'Credits', other: 'Español' },
-    store: { small: 'Download on the', big: 'App Store', mac: 'Mac', soon: 'coming soon' },
+    store: { small: 'Download on the', big: 'App Store', mac: 'Mac', soon: 'coming soon', macSmall: 'Download on the', macBig: 'Mac App Store' },
     hero: {
       eyebrow: 'Flashcards for studying Japanese',
       h1a: 'Japanese',
       h1b: 'that sticks.',
       lead: 'A few minutes a day. Anqui shows you exactly the cards you are about to forget and leaves the rest for later.',
       hint: 'Tap me',
-      platforms: 'iPhone and iPad · no accounts, no ads',
+      platforms: { ios: 'iPhone and iPad · no accounts, no ads', withMac: 'iPhone, iPad and Mac · no accounts, no ads' },
       shotAlt: "Anqui's deck screen with the cards due today",
     },
     demo: {
@@ -244,7 +260,7 @@ export const strings = {
       stamps: ['No accounts', 'No ads', 'No analytics', 'No tracking'],
       link: 'Read the privacy policy',
     },
-    cta: { h2: 'Start today. Remember tomorrow.', lead: 'Anqui for iPhone and iPad.' },
+    cta: { h2: 'Start today. Remember tomorrow.', lead: { ios: 'Anqui for iPhone and iPad.', withMac: 'Anqui for iPhone, iPad and Mac.' } },
     footer: { made: 'Anqui is an independent app and is not affiliated with any other flashcard program.' },
   },
 } as const;

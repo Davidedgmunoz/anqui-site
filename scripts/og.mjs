@@ -2,9 +2,13 @@
 // Text is drawn with system fonts, so run it on a Mac (Hiragino for the kanji).
 import sharp from 'sharp';
 
+// One image per language and per platform set: `og-<lang>.png`, and `og-<lang>-mac.png` for when
+// MAC_AVAILABLE is on in src/i18n.ts.
 const copy = {
   es: { a: 'Japonés que', b: 'se queda.', sub: 'Tarjetas con repaso espaciado · iPhone y iPad' },
   en: { a: 'Japanese', b: 'that sticks.', sub: 'Spaced-repetition flashcards · iPhone and iPad' },
+  'es-mac': { a: 'Japonés que', b: 'se queda.', sub: 'Repaso espaciado · iPhone, iPad y Mac' },
+  'en-mac': { a: 'Japanese', b: 'that sticks.', sub: 'Spaced repetition · iPhone, iPad and Mac' },
 };
 
 for (const [lang, t] of Object.entries(copy)) {

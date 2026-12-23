@@ -419,6 +419,7 @@
 .stop ul li::before { content: ''; position: absolute; left: 2px; top: 0.55em; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
 .stop.live ul li { color: var(--ink); }
 .devices { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 56px; }
+.devices.single { grid-template-columns: minmax(0, 560px); justify-content: center; }
 .device { grid-template-columns: auto 1fr; align-items: center; gap: 24px; }
 .device > div:last-child { display: grid; gap: 8px; justify-items: start; }
 .watch { width: 112px; height: 136px; border-radius: 34px; background: #0b0b0f; padding: 8px; position: relative; box-shadow: 0 14px 24px -14px rgb(0 0 0 / 0.6); }

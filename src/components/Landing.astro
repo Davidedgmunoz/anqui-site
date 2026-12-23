@@ -3,7 +3,7 @@ import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import StoreButtons from './StoreButtons.astro';
 import '../styles/landing.css';
-import { strings, href, APP_STORE_URL, type Lang } from '../i18n';
+import { strings, href, platform, APP_STORE_URL, MAC_AVAILABLE, type Lang } from '../i18n';
 import shotEs from '../assets/shots/decks-es.png';
 import shotEn from '../assets/shots/decks-en.png';
 
@@ -53,13 +53,13 @@ const jsonLd = {
   '@type': 'SoftwareApplication',
   name: 'Anqui',
   applicationCategory: 'EducationalApplication',
-  operatingSystem: 'iOS, iPadOS',
-  description: t.description,
+  operatingSystem: MAC_AVAILABLE ? 'iOS, iPadOS, macOS' : 'iOS, iPadOS',
+  description: platform(t.description),
   inLanguage: lang,
   url: new URL(href(lang), Astro.site).href,
   downloadUrl: APP_STORE_URL,
   installUrl: APP_STORE_URL,
-  image: new URL(`${siteBase}/og-${lang}.png`, Astro.site).href,
+  image: new URL(`${siteBase}/og-${lang}${MAC_AVAILABLE ? '-mac' : ''}.png`, Astro.site).href,
 };
 ---
 
@@ -81,7 +81,7 @@ const jsonLd = {
           </h1>
           <p class="lead">{t.hero.lead}</p>
           <StoreButtons lang={lang} />
-          <p class="platforms">{t.hero.platforms}</p>
+          <p class="platforms">{platform(t.hero.platforms)}</p>
         </div>
         <div class="hero-stage">
           <div class="phone" id="hero-phone">
@@ -401,7 +401,7 @@ const jsonLd = {
             }
           </ol>
         </div>
-        <div class="devices">
+        <div class:list={["devices", { single: MAC_AVAILABLE }]}>
           <article class="tile device reveal">
             <div class="watch" aria-hidden="true">
               <div class="watch-screen">
@@ -417,18 +417,23 @@ const jsonLd = {
               <p>{t.road.watch.d}</p>
             </div>
           </article>
-          <article class="tile device reveal">
-            <div class="macwin" aria-hidden="true">
-              <div class="macbar"><i></i><i></i><i></i></div>
-              <img src={mascot.fixing} alt="" width="480" height="480" loading="lazy" />
-              <span>{t.road.mac.wip}</span>
-            </div>
-            <div>
-              <p class="kicker soon">{t.road.soon}</p>
-              <h3>{t.road.mac.t}</h3>
-              <p>{t.road.mac.d}</p>
-            </div>
-          </article>
+          {
+            // The Mac tile is a coming-soon teaser: it goes away once the Mac version is out.
+            !MAC_AVAILABLE && (
+              <article class="tile device reveal">
+                <div class="macwin" aria-hidden="true">
+                  <div class="macbar"><i></i><i></i><i></i></div>
+                  <img src={mascot.fixing} alt="" width="480" height="480" loading="lazy" />
+                  <span>{t.road.mac.wip}</span>
+                </div>
+                <div>
+                  <p class="kicker soon">{t.road.soon}</p>
+                  <h3>{t.road.mac.t}</h3>
+                  <p>{t.road.mac.d}</p>
+                </div>
+              </article>
+            )
+          }
         </div>
         <p class="fine road-note">{t.road.note}</p>
       </div>
@@ -457,7 +462,7 @@ const jsonLd = {
       <div class="wrap">
         <img class="cta-cat" src={mascot.happy} alt="" width="480" height="480" loading="lazy" />
         <h2>{t.cta.h2}</h2>
-        <p>{t.cta.lead}</p>
+        <p>{platform(t.cta.lead)}</p>
         <StoreButtons lang={lang} />
       </div>
     </section>

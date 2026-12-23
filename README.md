@@ -16,10 +16,17 @@ App Store Connect points at `/`, `/support/` and `/privacy/` (and their `/en/` v
 
 - `src/i18n.ts`: every landing string in both languages, and the App Store link.
 - `src/components/Landing.astro`, `src/styles/landing.css`, `src/scripts/landing.ts`: the landing page.
-- `src/components/StoreButtons.astro`: App Store button and the Mac "coming soon" placeholder.
+- `src/components/StoreButtons.astro`: App Store button and the Mac button (a "coming soon" placeholder while `MAC_AVAILABLE` is off).
 - `src/legal/<lang>/<page>.html`: privacy, support and credits copy, as HTML fragments.
 - `src/assets/`: mascot poses, medals, icon and screenshots, copied from the app repo.
 - `src/styles/global.css`: palettes, mirroring the app's themes.
+
+## Mac version
+
+`MAC_AVAILABLE` in `src/i18n.ts` is off until the Mac version is approved and on sale. Turning it on
+swaps the placeholder for a real button (iOS and Mac share one App Store record), adds the Mac to the
+platform copy, the page description and the structured data, switches to the `og-<lang>-mac.png`
+images and removes the Mac "coming soon" tile from the roadmap.
 
 ## Deploy
 
